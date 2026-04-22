@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#0d1525"/>
+  <circle cx="96" cy="96" r="52" fill="#c9372c"/>
+  <text x="96" y="96" font-family="serif" font-size="52" fill="white"
+        text-anchor="middle" dominant-baseline="central">語</text>
+</svg>

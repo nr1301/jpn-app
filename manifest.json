@@ -1,0 +1,19 @@
+{
+  "name": "고등학교 일본어",
+  "short_name": "일본어",
+  "description": "미래엔 고등학교 일본어 수업 자료",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1525",
+  "theme_color": "#0d1525",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
