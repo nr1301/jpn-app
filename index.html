@@ -11,38 +11,22 @@
   <link rel="icon" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
   <title>고등학교 일본어</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-
   <style>
     :root {
-      --bg:           #0d1525;
-      --surface:      #152035;
-      --surface2:     #1c2a42;
-      --accent:       #c9372c;
-      --accent-hover: #e04030;
-      --text:         #eee8d8;
-      --muted:        #7a8ca8;
-      --border:       rgba(255,255,255,0.07);
+      --bg: #0d1525; --surface: #152035; --surface2: #1c2a42;
+      --accent: #c9372c; --accent-hover: #e04030;
+      --text: #eee8d8; --muted: #7a8ca8; --border: rgba(255,255,255,0.07);
     }
-
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--bg); color: var(--text);
       font-family: 'Noto Sans KR', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
     }
-
-    /* ── Background effects ── */
     .bg-grid {
       position: fixed; inset: 0; pointer-events: none;
       background-image:
@@ -50,179 +34,141 @@
         linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
       background-size: 56px 56px;
     }
-
     .bg-char {
-      position: fixed;
-      right: -100px; top: 50%;
-      transform: translateY(-50%);
-      font-family: 'Noto Serif KR', serif;
-      font-size: 480px; line-height: 1;
-      color: rgba(255,255,255,0.022);
-      user-select: none; pointer-events: none;
+      position: fixed; right: -100px; top: 50%; transform: translateY(-50%);
+      font-family: 'Noto Serif KR', serif; font-size: 480px; line-height: 1;
+      color: rgba(255,255,255,0.022); user-select: none; pointer-events: none;
     }
-
     .accent-bar {
-      position: fixed; top: 0; left: 0; right: 0;
-      height: 3px;
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, var(--accent) 60%, transparent 100%);
     }
-
-    /* ── Card ── */
     .card {
       position: relative; z-index: 10;
       width: calc(100% - 40px); max-width: 400px;
       padding: 52px 44px 44px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; text-align: center;
       animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both;
     }
-
     @keyframes rise {
       from { opacity: 0; transform: translateY(28px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
-    /* ── Logo mark ── */
     .logo {
-      width: 60px; height: 60px;
-      margin: 0 auto 28px;
-      background: var(--accent);
-      border-radius: 16px;
+      width: 60px; height: 60px; margin: 0 auto 28px;
+      background: var(--accent); border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Noto Serif KR', serif;
-      font-size: 28px; color: #fff;
+      font-family: 'Noto Serif KR', serif; font-size: 28px; color: #fff;
       opacity: 0; animation: rise 0.6s 0.1s cubic-bezier(0.22,1,0.36,1) both;
     }
-
-    /* ── Labels ── */
     .tag {
-      font-size: 10px; font-weight: 500;
-      letter-spacing: 2.5px; text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
+      font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+      color: var(--accent); margin-bottom: 12px;
       opacity: 0; animation: rise 0.6s 0.2s ease both;
     }
-
     .subject {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 11px; font-weight: 400;
-      letter-spacing: 5px; color: var(--muted);
-      margin-bottom: 6px;
+      font-family: 'Noto Serif KR', serif; font-size: 11px;
+      letter-spacing: 5px; color: var(--muted); margin-bottom: 6px;
       opacity: 0; animation: rise 0.6s 0.28s ease both;
     }
-
     .title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 44px; font-weight: 700;
-      line-height: 1.1; color: var(--text);
-      margin-bottom: 20px;
+      font-family: 'Noto Serif KR', serif; font-size: 44px; font-weight: 700;
+      line-height: 1.1; color: var(--text); margin-bottom: 20px;
       opacity: 0; animation: rise 0.6s 0.34s ease both;
     }
-
     .rule {
-      width: 36px; height: 2px;
-      background: var(--accent);
+      width: 36px; height: 2px; background: var(--accent);
       margin: 0 auto 22px;
       opacity: 0; animation: rise 0.6s 0.4s ease both;
     }
-
     .desc {
-      font-size: 13px; line-height: 1.9;
-      color: var(--muted); margin-bottom: 36px;
+      font-size: 13px; line-height: 1.9; color: var(--muted); margin-bottom: 36px;
       opacity: 0; animation: rise 0.6s 0.46s ease both;
     }
-
-    /* ── CTA Button ── */
-    .btn-start {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 15px 24px;
-      background: var(--accent); color: #fff;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 15px; font-weight: 500;
-      text-decoration: none;
-      border-radius: 14px;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      margin-bottom: 14px;
-      opacity: 0; animation: rise 0.6s 0.54s ease both;
-    }
-
-    .btn-start:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(201,55,44,0.35);
-    }
-    .btn-start:active { transform: translateY(0); box-shadow: none; }
-
-    .btn-arrow {
-      font-size: 18px; transition: transform 0.2s;
-    }
-    .btn-start:hover .btn-arrow { transform: translateX(3px); }
-
-    /* ── Status ── */
-    .status {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      font-size: 12px; color: var(--muted);
-      opacity: 0; animation: rise 0.6s 0.62s ease both;
-    }
-
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #2ecc71; flex-shrink: 0;
-      transition: background 0.3s;
-    }
-    .dot.offline { background: #555; }
-
-    /* ── Install banner ── */
-    .install-banner {
-      display: none; margin-top: 18px;
-      padding: 12px 14px;
-      background: rgba(201,55,44,0.08);
-      border: 1px solid rgba(201,55,44,0.2);
-      border-radius: 12px;
-      align-items: center; gap: 10px;
-      font-size: 12px; color: var(--muted);
-      text-align: left;
-    }
-    .install-banner.show { display: flex; }
-
-    .btn-install {
-      margin-left: auto; flex-shrink: 0;
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 11px; font-weight: 500;
-      padding: 5px 12px; border-radius: 8px;
-      cursor: pointer; font-family: inherit;
-      transition: background 0.2s;
-    }
-    .btn-install:hover { background: rgba(201,55,44,0.15); }
-
-    /* ── Info chips ── */
     .chips {
       display: flex; gap: 8px; justify-content: center;
       flex-wrap: wrap; margin-bottom: 32px;
       opacity: 0; animation: rise 0.6s 0.47s ease both;
     }
-
     .chip {
-      padding: 4px 12px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      padding: 4px 12px; background: var(--surface2);
+      border: 1px solid var(--border); border-radius: 20px;
       font-size: 11px; color: var(--muted);
     }
-
-    /* ── Footer ── */
-    .footer {
-      position: fixed; bottom: 18px; left: 0; right: 0;
-      text-align: center;
-      font-size: 10px; letter-spacing: 2px;
-      color: rgba(255,255,255,0.12);
+    .btn-start {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 15px 24px;
+      background: var(--accent); color: #fff;
+      font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500;
+      text-decoration: none; border-radius: 14px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      margin-bottom: 14px;
+      opacity: 0; animation: rise 0.6s 0.54s ease both;
     }
+    .btn-start:hover {
+      background: var(--accent-hover); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,55,44,0.35);
+    }
+    .btn-start:active { transform: translateY(0); box-shadow: none; }
+    .btn-arrow { font-size: 18px; transition: transform 0.2s; }
+    .btn-start:hover .btn-arrow { transform: translateX(3px); }
+    .status {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 12px; color: var(--muted); margin-bottom: 14px;
+      opacity: 0; animation: rise 0.6s 0.62s ease both;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #2ecc71; flex-shrink: 0; transition: background 0.3s; }
+    .dot.offline { background: #555; }
 
-    /* ── Mobile tweaks ── */
+    /* ── 설치 배너 (항상 표시) ── */
+    .install-banner {
+      display: flex; margin-top: 4px; padding: 12px 14px;
+      background: rgba(201,55,44,0.08); border: 1px solid rgba(201,55,44,0.2);
+      border-radius: 12px; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--muted); text-align: left;
+      opacity: 0; animation: rise 0.6s 0.68s ease both;
+    }
+    .btn-install {
+      margin-left: auto; flex-shrink: 0; background: transparent;
+      border: 1px solid var(--accent); color: var(--accent);
+      font-size: 11px; font-weight: 500; padding: 5px 12px; border-radius: 8px;
+      cursor: pointer; font-family: inherit; transition: background 0.2s;
+    }
+    .btn-install:hover { background: rgba(201,55,44,0.15); }
+
+    /* ── 안내 모달 ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,0.7); align-items: center; justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 28px;
+      max-width: 320px; width: calc(100% - 40px); text-align: left;
+    }
+    .modal h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 20px; text-align: center; }
+    .modal-step {
+      margin-bottom: 12px; padding: 12px 14px;
+      background: var(--surface2); border-radius: 10px;
+      font-size: 12px; line-height: 1.9; color: var(--muted);
+    }
+    .modal-step strong {
+      display: block; font-size: 11px; font-weight: 500;
+      color: var(--accent); letter-spacing: 1px; margin-bottom: 4px;
+    }
+    .btn-close {
+      width: 100%; margin-top: 10px; padding: 11px;
+      background: var(--accent); color: #fff; border: none;
+      border-radius: 10px; font-size: 13px; font-weight: 500;
+      cursor: pointer; font-family: inherit; transition: background 0.2s;
+    }
+    .btn-close:hover { background: var(--accent-hover); }
+    .footer {
+      position: fixed; bottom: 18px; left: 0; right: 0; text-align: center;
+      font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.12);
+    }
     @media (max-width: 440px) {
       .card { padding: 40px 28px 36px; }
       .title { font-size: 38px; }
@@ -237,84 +183,109 @@
 
   <div class="card">
     <div class="logo">語</div>
-
     <div class="tag">미래엔 · 2022 개정</div>
     <div class="subject">고등학교</div>
     <div class="title">일본어</div>
     <div class="rule"></div>
-
     <div class="chips">
       <span class="chip">E-book</span>
       <span class="chip">스마트 PPT</span>
       <span class="chip">자료실</span>
       <span class="chip">진도 보기</span>
     </div>
-
     <p class="desc">
       수업 자료와 E-book, 스마트PPT를<br>
       한 곳에서 바로 이용하세요.
     </p>
-
     <a class="btn-start"
        href="https://download.m-teacher.co.kr/high/jpn/core/resource/include/main/index.html">
       수업 시작하기
       <span class="btn-arrow">→</span>
     </a>
-
     <div class="status">
       <span class="dot" id="dot"></span>
       <span id="statusText">온라인</span>
     </div>
 
+    <!-- 설치 배너: 항상 표시 -->
     <div class="install-banner" id="installBanner">
-      <span>홈 화면에 추가하면 앱처럼 이용할 수 있어요.</span>
-      <button class="btn-install" id="installBtn">설치</button>
+      <span id="installText">홈 화면에 추가하면 앱처럼 이용할 수 있어요.</span>
+      <button class="btn-install" id="installBtn">설치 안내</button>
     </div>
   </div>
 
   <div class="footer">MIRAEN · 고등학교 일본어</div>
 
-  <script>
-    // ── 온라인/오프라인 상태 ──
-    const dot  = document.getElementById('dot');
-    const txt  = document.getElementById('statusText');
+  <!-- 수동 안내 모달 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3>📌 홈 화면에 추가하는 방법</h3>
+      <div class="modal-step">
+        <strong>Windows · Edge / Chrome</strong>
+        주소창 오른쪽 끝 ⊕ 아이콘 클릭<br>
+        → "사이트를 앱으로 설치" 클릭
+      </div>
+      <div class="modal-step">
+        <strong>아이폰 · Safari</strong>
+        하단 공유 버튼 (□↑) 탭<br>
+        → "홈 화면에 추가" 탭
+      </div>
+      <div class="modal-step">
+        <strong>안드로이드 · Chrome</strong>
+        주소창 오른쪽 ⋮ 탭<br>
+        → "홈 화면에 추가" 탭
+      </div>
+      <button class="btn-close" id="modalClose">확인</button>
+    </div>
+  </div>
 
+  <script>
+    // 온라인/오프라인 상태
+    const dot = document.getElementById('dot');
+    const txt = document.getElementById('statusText');
     function updateStatus() {
-      if (navigator.onLine) {
-        dot.className = 'dot';
-        txt.textContent = '온라인';
-      } else {
-        dot.className = 'dot offline';
-        txt.textContent = '오프라인 · 캐시 사용 중';
-      }
+      if (navigator.onLine) { dot.className = 'dot'; txt.textContent = '온라인'; }
+      else { dot.className = 'dot offline'; txt.textContent = '오프라인 · 캐시 사용 중'; }
     }
     updateStatus();
-    window.addEventListener('online',  updateStatus);
+    window.addEventListener('online', updateStatus);
     window.addEventListener('offline', updateStatus);
 
-    // ── PWA 설치 프롬프트 ──
+    // PWA 설치 프롬프트
     let deferredPrompt = null;
-
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById('installBanner').classList.add('show');
+      document.getElementById('installBtn').textContent = '설치';
+      document.getElementById('installText').textContent = '홈 화면에 추가하면 앱처럼 이용할 수 있어요.';
     });
 
     document.getElementById('installBtn').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        document.getElementById('installBanner').classList.remove('show');
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          document.getElementById('installText').textContent = '설치가 완료됐어요!';
+          document.getElementById('installBtn').textContent = '완료';
+        }
+        deferredPrompt = null;
+      } else {
+        // 이미 설치됐거나 프롬프트 없을 때 → 수동 안내 모달
+        document.getElementById('modalOverlay').classList.add('show');
       }
-      deferredPrompt = null;
     });
 
-    // ── Service Worker 등록 ──
+    document.getElementById('modalClose').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('show');
+    });
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+    });
+
+    // Service Worker 등록
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        navigator.serviceWorker.register('/jpn-app/sw.js')
           .then(reg => console.log('[SW] 등록 완료:', reg.scope))
           .catch(err => console.warn('[SW] 등록 실패:', err));
       });
