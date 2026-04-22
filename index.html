@@ -251,29 +251,36 @@
     window.addEventListener('online', updateStatus);
     window.addEventListener('offline', updateStatus);
 
-    // PWA 설치 프롬프트
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('installBtn').textContent = '설치';
-      document.getElementById('installText').textContent = '홈 화면에 추가하면 앱처럼 이용할 수 있어요.';
-    });
+// PWA 설치 프롬프트
+let deferredPrompt = null;
 
-    document.getElementById('installBtn').addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-          document.getElementById('installText').textContent = '설치가 완료됐어요!';
-          document.getElementById('installBtn').textContent = '완료';
-        }
-        deferredPrompt = null;
-      } else {
-        // 이미 설치됐거나 프롬프트 없을 때 → 수동 안내 모달
-        document.getElementById('modalOverlay').classList.add('show');
-      }
-    });
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // 설치 가능할 때 → 바로 설치 버튼
+  document.getElementById('installBtn').textContent = '설치';
+  document.getElementById('installText').textContent = '홈 화면에 추가하면 앱처럼 이용할 수 있어요.';
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    // 설치 프롬프트 가능하면 바로 설치
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    // 이미 설치됐거나 프롬프트 없을 때 → 수동 안내
+    alert(
+      '📌 홈 화면 추가 방법\n\n' +
+      '【Windows Edge/Chrome】\n' +
+      '주소창 오른쪽 ⊕ 아이콘 클릭\n→ "사이트를 앱으로 설치"\n\n' +
+      '【아이폰 Safari】\n' +
+      '하단 공유 버튼(□↑) 탭\n→ "홈 화면에 추가"\n\n' +
+      '【안드로이드 Chrome】\n' +
+      '주소창 오른쪽 ⋮ 탭\n→ "홈 화면에 추가"'
+    );
+  }
+});
 
     document.getElementById('modalClose').addEventListener('click', () => {
       document.getElementById('modalOverlay').classList.remove('show');
