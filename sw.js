@@ -1,5 +1,10 @@
-const CACHE = 'jpn-pwa-v1';
-const SHELL = ['/', '/index.html', '/manifest.json', '/icon.svg'];
+const CACHE = 'jpn-pwa-v2';
+const SHELL = [
+  '/jpn-app/',
+  '/jpn-app/index.html',
+  '/jpn-app/manifest.json',
+  '/jpn-app/icon.svg'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
